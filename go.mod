@@ -2,7 +2,7 @@ module goodkind.io/gklog
 
 go 1.26.5
 
-toolchain go1.27.3
+toolchain go1.27.5
 
 require (
 	github.com/gofrs/flock v0.13.1
