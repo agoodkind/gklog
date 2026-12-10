@@ -1,4 +1,25 @@
-# golangci-lint: generated_at=2026-11-10T09:54:17Z
+# golangci-lint: generated_at=2026-12-10T04:56:57Z
+correlation/correlation.go:273:10: correlation.IdentityAttribute is missing fields Key, Value (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+correlation/correlation.go:67:9: correlation.Context is missing fields ParentSpanID, IdentityAttributes (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+correlation/correlation.go:83:10: correlation.Context is missing fields TraceID, SpanID, ParentSpanID, RequestID, IdentityAttributes (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+correlation/handler.go:36:10: correlation.slogHandler is missing field attrs (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+emaillog/handler.go:67:10: emaillog.Handler is missing fields attrs, group (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+emaillog/handler.go:74:19: emaillog.sharedState is missing field mu (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+factory.go:49:18: gklog.handlerListCloser is missing field closed (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+handlers.go:224:10: gklog.TextHandler is missing fields attrs, groups (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+handlers.go:372:45: gklog.RotationConfig is missing fields MaxSizeMB, MaxBackups, MaxAgeDays, Compress, LocalTime (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+handlers.go:421:13: gklog.lockedWriteCloser is missing fields mu, rotation (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+handlers.go:426:22: gklog.lockedRotation is missing field lastFile (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+telemetry/backend.go:56:38: telemetry.backendControl is missing fields operations, closed (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+telemetry/backend.go:181:12: telemetry.BackendControlStatus is missing fields Closed, Backend (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+telemetry/log.go:52:10: telemetry.LogControl is missing field mu (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+telemetry/log.go:52:29: telemetry.LogStatus is missing field Closed (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+telemetry/otlpmetrics/otlpmetrics.go:50:14: otlpmetrics.Backend is missing fields mu, status, provider, closeMu, closeErr, closing (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+telemetry/pyroscope/pyroscope.go:133:14: pyroscope.Backend is missing fields mu, session, uploader, status, cleanup, closing (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+telemetry/pyroscope/pyroscope.go:312:16: pyroscope.cleanupOperation is missing field err (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+telemetry/trace.go:55:10: telemetry.TraceControl is missing field mu (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+telemetry/trace.go:56:11: telemetry.TraceStatus is missing field Closed (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
+trace/middleware.go:66:10: trace.responseWriter is missing field bytes (exhaustruct_v5)	# golangci-lint:first_added=2026-12-10T04:56:57Z last_seen=2026-12-10T04:56:57Z
 correlation/correlation.go:121:2: return with no blank line before (nlreturn)	# golangci-lint:first_added=2026-11-08T23:03:25Z last_seen=2026-11-10T09:54:17Z
 correlation/correlation.go:165:32: Magic number: 4, in <argument> detected (mnd)	# golangci-lint:first_added=2026-11-08T23:03:25Z last_seen=2026-11-10T09:54:17Z
 correlation/correlation.go:238:5: break with no blank line before (nlreturn)	# golangci-lint:first_added=2026-11-08T23:03:25Z last_seen=2026-11-10T09:54:17Z
