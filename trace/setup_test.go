@@ -6,6 +6,8 @@ import (
 	"testing"
 
 	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/sdk/resource"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	oteltrace "go.opentelemetry.io/otel/trace"
 	"goodkind.io/gklog/trace"
@@ -127,6 +129,58 @@ func TestSetupRejectsNilWrapperAndShutsDownSDKProvider(t *testing.T) {
 	}
 
 	span.End()
+}
+
+func TestSetupMergesServiceAttributesWithDefaultResource(t *testing.T) {
+	previous := otel.GetTracerProvider()
+	t.Cleanup(func() { otel.SetTracerProvider(previous) })
+
+	closer, err := trace.Setup(trace.Options{
+		ServiceName:      "billing-api",
+		ServiceNamespace: "payments",
+	})
+	if err != nil {
+		t.Fatalf("Setup returned unexpected error: %v", err)
+	}
+
+	t.Cleanup(func() {
+		if closeErr := closer.Close(); closeErr != nil {
+			t.Error(closeErr)
+		}
+	})
+
+	_, span := trace.StartSpan(context.Background(), "resource-check")
+	defer span.End()
+
+	readOnlySpan, ok := span.(sdktrace.ReadOnlySpan)
+	if !ok {
+		t.Fatalf("span type = %T, want sdktrace.ReadOnlySpan", span)
+	}
+
+	gotResource := readOnlySpan.Resource()
+	defaultResource := resource.Default()
+	if gotResource.SchemaURL() != defaultResource.SchemaURL() {
+		t.Fatalf(
+			"resource SchemaURL = %q, want %q",
+			gotResource.SchemaURL(),
+			defaultResource.SchemaURL(),
+		)
+	}
+
+	attributes := gotResource.Set()
+	serviceName, ok := attributes.Value(attribute.Key("service.name"))
+	if !ok || serviceName.AsString() != "billing-api" {
+		t.Fatalf("service.name = %v (present=%v), want %q", serviceName, ok, "billing-api")
+	}
+
+	serviceNamespace, ok := attributes.Value(attribute.Key("service.namespace"))
+	if !ok || serviceNamespace.AsString() != "payments" {
+		t.Fatalf("service.namespace = %v (present=%v), want %q", serviceNamespace, ok, "payments")
+	}
+
+	if _, hasSDKName := attributes.Value(attribute.Key("telemetry.sdk.name")); !hasSDKName {
+		t.Fatal("merged resource omitted default telemetry.sdk.name attribute")
+	}
 }
 
 type providerWrapper struct {

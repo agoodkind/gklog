@@ -48,6 +48,10 @@ type ProfileControl struct {
 // Example:
 //
 //	control, err := NewProfileControl(ctx, backend, false)
+//	if err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().Backend.Enabled) // false
 func NewProfileControl(
 	ctx context.Context,
 	backend Backend,
@@ -67,7 +71,10 @@ func NewProfileControl(
 //
 // Example:
 //
-//	err := control.Update(ctx, true)
+//	if err := control.Update(ctx, true); err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().Backend.Enabled) // true
 func (c *ProfileControl) Update(ctx context.Context, enabled bool) error {
 	return c.backend.update(ctx, enabled)
 }
@@ -79,6 +86,7 @@ func (c *ProfileControl) Update(ctx context.Context, enabled bool) error {
 // Example:
 //
 //	status := control.Status()
+//	fmt.Println(status.Available, status.Closed) // true false
 func (c *ProfileControl) Status() BackendControlStatus {
 	return c.backend.status()
 }
@@ -89,7 +97,10 @@ func (c *ProfileControl) Status() BackendControlStatus {
 //
 // Example:
 //
-//	err := control.Close()
+//	if err := control.Close(); err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().Closed) // true
 func (c *ProfileControl) Close() error {
 	return c.backend.close()
 }
@@ -106,6 +117,10 @@ type MetricControl struct {
 // Example:
 //
 //	control, err := NewMetricControl(ctx, backend, false)
+//	if err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().Backend.Enabled) // false
 func NewMetricControl(ctx context.Context, backend Backend, enabled bool) (*MetricControl, error) {
 	control := &MetricControl{backend: backendControl{backend: backend}}
 	if err := control.Update(ctx, enabled); err != nil {
@@ -121,7 +136,10 @@ func NewMetricControl(ctx context.Context, backend Backend, enabled bool) (*Metr
 //
 // Example:
 //
-//	err := control.Update(ctx, true)
+//	if err := control.Update(ctx, true); err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().Backend.Enabled) // true
 func (c *MetricControl) Update(ctx context.Context, enabled bool) error {
 	return c.backend.update(ctx, enabled)
 }
@@ -133,6 +151,7 @@ func (c *MetricControl) Update(ctx context.Context, enabled bool) error {
 // Example:
 //
 //	status := control.Status()
+//	fmt.Println(status.Available, status.Closed) // true false
 func (c *MetricControl) Status() BackendControlStatus {
 	return c.backend.status()
 }
@@ -143,7 +162,10 @@ func (c *MetricControl) Status() BackendControlStatus {
 //
 // Example:
 //
-//	err := control.Close()
+//	if err := control.Close(); err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().Closed) // true
 func (c *MetricControl) Close() error {
 	return c.backend.close()
 }

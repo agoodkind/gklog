@@ -14,6 +14,10 @@ import (
 // Example:
 //
 //	settings, err := LogSettingsFromEnv()
+//	if err != nil {
+//		return err
+//	}
+//	fmt.Println(settings.Enabled, settings.Level) // true INFO
 func LogSettingsFromEnv() (LogSettings, error) {
 	enabled, err := boolFromEnv("GKLOG_LOG_ENABLED", true)
 	if err != nil {
@@ -42,6 +46,10 @@ func LogSettingsFromEnv() (LogSettings, error) {
 // Example:
 //
 //	settings, err := TraceSettingsFromEnv()
+//	if err != nil {
+//		return err
+//	}
+//	fmt.Println(settings.Enabled, settings.SampleRatio) // true 1
 func TraceSettingsFromEnv() (TraceSettings, error) {
 	enabled, err := boolFromEnv("GKLOG_TRACE_ENABLED", true)
 	if err != nil {
@@ -77,6 +85,10 @@ func TraceSettingsFromEnv() (TraceSettings, error) {
 // Example:
 //
 //	enabled, err := ProfileEnabledFromEnv()
+//	if err != nil {
+//		return err
+//	}
+//	fmt.Println(enabled) // false
 func ProfileEnabledFromEnv() (bool, error) {
 	return boolFromEnv("GKLOG_CPU_PROFILE_ENABLED", false)
 }
@@ -89,6 +101,10 @@ func ProfileEnabledFromEnv() (bool, error) {
 // Example:
 //
 //	enabled, err := MetricExportEnabledFromEnv()
+//	if err != nil {
+//		return err
+//	}
+//	fmt.Println(enabled) // false
 func MetricExportEnabledFromEnv() (bool, error) {
 	return boolFromEnv("GKLOG_METRIC_EXPORT_ENABLED", false)
 }

@@ -1,0 +1,13 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  release:
+    uses: agoodkind/go-makefile/.github/workflows/_release_library.yml@main
+    permissions:
+      contents: write
+    secrets: inherit

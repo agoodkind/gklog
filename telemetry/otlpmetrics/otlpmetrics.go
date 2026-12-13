@@ -41,6 +41,10 @@ type Backend struct {
 // Example:
 //
 //	backend, err := New(ctx, Options{Resource: resource})
+//	if err != nil {
+//		return err
+//	}
+//	fmt.Println(backend.Status().Enabled) // false
 func New(ctx context.Context, options Options) (*Backend, error) {
 	exporter, err := otlpmetricgrpc.New(ctx, options.ExporterOptions...)
 	if err != nil {
@@ -69,6 +73,11 @@ func New(ctx context.Context, options Options) (*Backend, error) {
 // Example:
 //
 //	meter := backend.MeterProvider().Meter("service")
+//	counter, err := meter.Int64Counter("requests")
+//	if err != nil {
+//		return err
+//	}
+//	counter.Add(ctx, 1)
 func (b *Backend) MeterProvider() *sdkmetric.MeterProvider {
 	return b.provider
 }
@@ -79,7 +88,10 @@ func (b *Backend) MeterProvider() *sdkmetric.MeterProvider {
 //
 // Example:
 //
-//	err := backend.SetEnabled(ctx, false)
+//	if err := backend.SetEnabled(ctx, false); err != nil {
+//		return err
+//	}
+//	fmt.Println(backend.Status().Enabled) // false
 func (b *Backend) SetEnabled(ctx context.Context, enabled bool) error {
 	if err := b.acquire(ctx); err != nil {
 		return err
@@ -108,6 +120,7 @@ func (b *Backend) SetEnabled(ctx context.Context, enabled bool) error {
 // Example:
 //
 //	status := backend.Status()
+//	fmt.Println(status.Enabled) // false
 func (b *Backend) Status() telemetry.BackendStatus {
 	b.mu.RLock()
 	defer b.mu.RUnlock()
@@ -121,7 +134,10 @@ func (b *Backend) Status() telemetry.BackendStatus {
 //
 // Example:
 //
-//	err := backend.Close()
+//	if err := backend.Close(); err != nil {
+//		return err
+//	}
+//	fmt.Println(backend.Status().Closed) // true
 func (b *Backend) Close() error {
 	b.closeMu.Lock()
 	defer b.closeMu.Unlock()
