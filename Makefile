@@ -30,7 +30,7 @@ GO_TEST_LDFLAGS := $(GKLOG_TEST_LDFLAGS)
 DEADCODE_TARGETS := -tags gklog_stamped ./...
 
 # Pipeline modules
-GO_MK_MODULES := go-build.mk
+GO_MK_MODULES := go-build.mk go-release.mk
 
 include bootstrap.mk
 
