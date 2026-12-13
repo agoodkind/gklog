@@ -17,7 +17,6 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/sdk/resource"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
-	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -146,7 +145,7 @@ func StartSpan(
 func buildResource(opts Options) (*resource.Resource, error) {
 	attrs := []attribute.KeyValue{}
 	if name := strings.TrimSpace(opts.ServiceName); name != "" {
-		attrs = append(attrs, semconv.ServiceName(name))
+		attrs = append(attrs, attribute.String("service.name", name))
 	}
 
 	if ns := strings.TrimSpace(opts.ServiceNamespace); ns != "" {
@@ -157,10 +156,7 @@ func buildResource(opts Options) (*resource.Resource, error) {
 		return resource.Default(), nil
 	}
 
-	merged, err := resource.Merge(
-		resource.Default(),
-		resource.NewWithAttributes(semconv.SchemaURL, attrs...),
-	)
+	merged, err := resource.Merge(resource.Default(), resource.NewSchemaless(attrs...))
 	if err != nil {
 		return nil, &otelSetupError{op: "merge resource", err: err}
 	}
