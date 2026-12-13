@@ -47,6 +47,10 @@ type TraceControl struct {
 // Example:
 //
 //	control, err := NewTraceControl(TraceSettings{Enabled: true, SampleRatio: 1})
+//	if err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().SampleRatio) // 1
 func NewTraceControl(settings TraceSettings) (*TraceControl, error) {
 	if err := settings.validate(); err != nil {
 		return nil, err
@@ -64,7 +68,10 @@ func NewTraceControl(settings TraceSettings) (*TraceControl, error) {
 //
 // Example:
 //
-//	err := control.Update(TraceSettings{Enabled: true, SampleRatio: 0.1})
+//	if err := control.Update(TraceSettings{Enabled: true, SampleRatio: 0.1}); err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().SampleRatio) // 0.1
 func (c *TraceControl) Update(settings TraceSettings) error {
 	if err := settings.validate(); err != nil {
 		return err
@@ -90,6 +97,7 @@ func (c *TraceControl) Update(settings TraceSettings) error {
 // Example:
 //
 //	status := control.Status()
+//	fmt.Println(status.Enabled, status.SampleRatio) // true 1
 func (c *TraceControl) Status() TraceStatus {
 	c.mu.RLock()
 	defer c.mu.RUnlock()
@@ -103,7 +111,8 @@ func (c *TraceControl) Status() TraceStatus {
 //
 // Example:
 //
-//	option := sdktrace.WithSampler(control.Sampler())
+//	provider := sdktrace.NewTracerProvider(sdktrace.WithSampler(control.Sampler()))
+//	otel.SetTracerProvider(provider)
 func (c *TraceControl) Sampler() *TraceSampler {
 	return &TraceSampler{sampler: sdktrace.ParentBased(&rootSampler{control: c})}
 }
@@ -121,6 +130,7 @@ type TraceSampler struct {
 // Example:
 //
 //	result := sampler.ShouldSample(parameters)
+//	fmt.Println(result.Decision) // RecordAndSample
 func (s *TraceSampler) ShouldSample(
 	parameters sdktrace.SamplingParameters,
 ) sdktrace.SamplingResult {
@@ -134,6 +144,7 @@ func (s *TraceSampler) ShouldSample(
 // Example:
 //
 //	description := sampler.Description()
+//	fmt.Println(description) // ParentBased{root:telemetry runtime root sampler,...}
 func (s *TraceSampler) Description() string {
 	return s.sampler.Description()
 }
@@ -144,7 +155,10 @@ func (s *TraceSampler) Description() string {
 //
 // Example:
 //
-//	err := control.Close()
+//	if err := control.Close(); err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().Closed) // true
 func (c *TraceControl) Close() error {
 	c.mu.Lock()
 	defer c.mu.Unlock()

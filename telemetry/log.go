@@ -44,6 +44,10 @@ type LogControl struct {
 // Example:
 //
 //	control, err := NewLogControl(LogSettings{Enabled: true, Level: slog.LevelInfo})
+//	if err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().Level) // INFO
 func NewLogControl(settings LogSettings) (*LogControl, error) {
 	if err := settings.validate(); err != nil {
 		return nil, err
@@ -58,7 +62,10 @@ func NewLogControl(settings LogSettings) (*LogControl, error) {
 //
 // Example:
 //
-//	err := control.Update(LogSettings{Enabled: true, Level: slog.LevelWarn})
+//	if err := control.Update(LogSettings{Enabled: true, Level: slog.LevelWarn}); err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().Level) // WARN
 func (c *LogControl) Update(settings LogSettings) error {
 	if err := settings.validate(); err != nil {
 		return err
@@ -83,6 +90,7 @@ func (c *LogControl) Update(settings LogSettings) error {
 // Example:
 //
 //	status := control.Status()
+//	fmt.Println(status.Enabled, status.Level) // true INFO
 func (c *LogControl) Status() LogStatus {
 	c.mu.RLock()
 	defer c.mu.RUnlock()
@@ -96,7 +104,10 @@ func (c *LogControl) Status() LogStatus {
 //
 // Example:
 //
-//	err := control.Close()
+//	if err := control.Close(); err != nil {
+//		return err
+//	}
+//	fmt.Println(control.Status().Closed) // true
 func (c *LogControl) Close() error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -113,6 +124,7 @@ func (c *LogControl) Close() error {
 // Example:
 //
 //	logger := slog.New(control.Handler(diagnosticHandler))
+//	logger.Info("service started")
 func (c *LogControl) Handler(next slog.Handler) slog.Handler {
 	return &logHandler{control: c, next: next}
 }

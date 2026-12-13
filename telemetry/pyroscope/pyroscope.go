@@ -90,6 +90,10 @@ func (e *cleanupPanicError) Error() string {
 //		Remote: remote.Config{Address: endpoint, Logger: sdk.StandardLogger},
 //	}
 //	backend, err := New(options)
+//	if err != nil {
+//		return err
+//	}
+//	fmt.Println(backend.Status().Enabled) // false
 func New(config Options) (*Backend, error) {
 	if config.Remote.Logger == nil {
 		return nil, &configError{message: "logger is required"}
@@ -145,7 +149,10 @@ func New(config Options) (*Backend, error) {
 //
 // Example:
 //
-//	err := backend.SetEnabled(ctx, true)
+//	if err := backend.SetEnabled(ctx, true); err != nil {
+//		return err
+//	}
+//	fmt.Println(backend.Status().Enabled) // true
 func (b *Backend) SetEnabled(ctx context.Context, enabled bool) error {
 	if enabled {
 		return b.enable(ctx)
@@ -181,6 +188,7 @@ func (b *Backend) SetEnabled(ctx context.Context, enabled bool) error {
 // Example:
 //
 //	status := backend.Status()
+//	fmt.Println(status.Enabled) // false
 func (b *Backend) Status() telemetry.BackendStatus {
 	b.mu.Lock()
 	defer b.mu.Unlock()
@@ -195,7 +203,10 @@ func (b *Backend) Status() telemetry.BackendStatus {
 //
 // Example:
 //
-//	err := backend.Close()
+//	if err := backend.Close(); err != nil {
+//		return err
+//	}
+//	fmt.Println(backend.Status().Closed) // true
 func (b *Backend) Close() error {
 	ctx, cancel := context.WithTimeout(context.Background(), sessionStopTimeout)
 	defer cancel()
@@ -381,6 +392,7 @@ type TracerProvider struct {
 // Example:
 //
 //	provider := WrapTracerProvider(sdkProvider)
+//	otel.SetTracerProvider(provider)
 func WrapTracerProvider(provider oteltrace.TracerProvider) *TracerProvider {
 	return &TracerProvider{TracerProvider: otelpyroscope.NewTracerProvider(provider)}
 }
